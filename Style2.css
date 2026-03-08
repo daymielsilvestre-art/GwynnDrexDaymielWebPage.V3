@@ -1,0 +1,61 @@
+
+/* ---------- debris ---------- */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1; /* background */
+}
+
+/* debris layer 1 */
+body::before {
+  background:
+    radial-gradient(circle, rgba(0,0,0,0.5) 40%, transparent 41%) 0 0 / 80px 80px,
+    radial-gradient(circle, rgba(0,0,0,0.4) 40%, transparent 41%) 40px 40px / 120px 120px;
+  animation: debrisDrift 25s linear infinite;
+  opacity: 0;
+}
+
+
+@keyframes debrisDrift {
+  0% {
+    background-position-x: -100vw;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.4;
+  }
+
+  90% {
+    opacity: 0.4;
+  }
+
+  100% {
+    background-position-x: 100vw;
+    opacity: 0;
+  }
+}
+ 
+img {
+  border-radius: 10px;
+  border-radius: 12px;
+    padding: 20px;
+    color: #e8e8e8;
+
+    box-shadow: 0 0 5px #fff, 0 0 0px #fff, 0 0 0px #fff;
+
+
+
+
+  position: absolute;
+  top: -200px;
+  left: 160px;
+  width: 160px;
+
+  transform: translate(-50%, -50%);
+}
+

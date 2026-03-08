@@ -1,0 +1,102 @@
+/* ---------- BEAM ---------- */
+
+.beam {
+  position: absolute;
+  width: 120px;
+  height: 200vh;
+  bottom: 115px;
+  right: calc(40px + 75px - 60px);
+
+  background: linear-gradient(
+    to top,
+    rgb(255, 255, 255),
+    rgba(255, 255, 255, 0.6) 40%,
+    transparent 80%
+  );
+
+  filter: blur(12px) brightness(18);
+  box-shadow:
+    0 0 600px rgba(255, 255, 255, 0.9),
+    0 0 1200px rgba(255, 255, 255, 0.8);
+
+  transform-origin: bottom center;
+  animation: BeamSway 4s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes BeamSway {
+  0% {
+    transform: rotate(-1.5deg);
+    filter: blur(12px) brightness(17);
+  }
+
+  50% {
+    transform: rotate(1.5deg);
+    filter: blur(14px) brightness(20);
+  }
+
+  100% {
+    transform: rotate(-1.5deg);
+    filter: blur(12px) brightness(17);
+  }
+}
+/* ---------- debris ---------- */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1; /* background */
+}
+
+/* debris layer 1 */
+body::before {
+  background:
+    radial-gradient(circle, rgba(0,0,0,0.5) 40%, transparent 41%) 0 0 / 80px 80px,
+    radial-gradient(circle, rgba(0,0,0,0.4) 40%, transparent 41%) 40px 40px / 120px 120px;
+  animation: debrisDrift 25s linear infinite;
+  opacity: 0;
+}
+
+
+@keyframes debrisDrift {
+  0% {
+    background-position-x: -100vw;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.4;
+  }
+
+  90% {
+    opacity: 0.4;
+  }
+
+  100% {
+    background-position-x: 100vw;
+    opacity: 0;
+  }
+}
+ 
+img {
+  border-radius: 10px;
+  border-radius: 12px;
+    padding: 20px;
+    color: #e8e8e8;
+
+    box-shadow: 0 0 5px #fff, 0 0 0px #fff, 0 0 0px #fff;
+
+
+
+
+  position: absolute;
+  top: -200px;
+  left: 160px;
+  width: 160px;
+
+  transform: translate(-50%, -50%);
+}
+
